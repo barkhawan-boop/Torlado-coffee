@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Caffe Italiano</title>
+    <meta name="description" content="Premium Italian coffee catalog with English, Arabic, and Kurdish Sorani support." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=Noto+Naskh+Arabic:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <!-- IMPORTANT: Place Sarchia_Baran.ttf font file in the same directory as this HTML file -->
+    <!-- Download from: https://www.kurdfonts.com/font-info/430 -->
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <nav class="nav-shell" aria-label="Main navigation">
+        <a class="brand-lockup toraldo-brand" href="#home" aria-label="Caffe Italiano home">
+          <div class="toraldo-logo">
+            <span class="toraldo-caffe">caffe</span>
+            <span class="toraldo-name" id="brandName">Caffe Italiano</span>
+            <div class="toraldo-bars">
+              <span class="toraldo-bar-green"></span>
+              <span class="toraldo-bar-red"></span>
+            </div>
+            <small class="toraldo-tagline" data-i18n="tagline">Neapolitan espresso and Italian life style</small>
+          </div>
+        </a>
+
+        <div class="nav-actions">
+          <a class="nav-link" href="#products" data-i18n="navProducts">Products</a>
+          <a class="nav-link" href="#contact" data-i18n="navContact">Contact</a>
+
+          <div class="lang-switcher" aria-label="Language switcher">
+            <button class="lang-btn active" data-lang="en" type="button" aria-label="English">EN</button>
+            <button class="lang-btn" data-lang="ckb" type="button" aria-label="Kurdish Sorani">کوردی</button>
+            <button class="lang-btn" data-lang="ar" type="button" aria-label="Arabic">AR</button>
+          </div>
+
+          <button class="ghost-button" id="openAdminBtn" type="button" data-i18n="admin">Admin</button>
+        </div>
+      </nav>
+    </header>
+
+    <main id="home">
+      <section class="hero-section" aria-labelledby="heroTitle">
+        <div class="hero-media" role="img" aria-label="Italian espresso and coffee capsules"></div>
+        <div class="hero-content">
+          <p class="eyebrow" data-i18n="heroEyebrow">Italian tradition - superior quality</p>
+          <h1 id="heroTitle" data-i18n="heroTitle">Authentic Italian coffee, delivered to your home.</h1>
+          <p data-i18n="heroDesc">
+            Espresso, Nespresso and Dolce Gusto compatible capsules, and traditional Neapolitan blends.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#products" data-i18n="browseBtn">Browse Coffee</a>
+            <a class="secondary-button" id="heroCallLink" href="tel:+393331234567" data-i18n="callNow">Call Now</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="toolbar-section" aria-label="Product filters">
+        <div class="section-heading">
+          <p class="eyebrow" data-i18n="catalogEyebrow">Catalog</p>
+          <h2 id="products" data-i18n="featuredTitle">Featured Products</h2>
+        </div>
+        <div class="catalog-tools">
+          <label class="search-field">
+            <span data-i18n="searchLabel">Search</span>
+            <input
+              id="searchInput"
+              type="search"
+              data-i18n-placeholder="searchPlaceholder"
+              placeholder="Search name or description"
+            />
+          </label>
+          <div class="category-tabs" id="categoryTabs" role="tablist" aria-label="Product categories"></div>
+        </div>
+      </section>
+
+      <section class="product-grid" id="productGrid" aria-live="polite"></section>
+
+      <section class="empty-state" id="emptyState" hidden>
+        <h2 data-i18n="noProducts">No products found</h2>
+        <p data-i18n="noProductsDesc">Try another search, or add a new product from the admin panel.</p>
+      </section>
+
+      <section class="contact-section" id="contact" aria-labelledby="contactTitle">
+        <div>
+          <p class="eyebrow" data-i18n="contactEyebrow">Contact</p>
+          <h2 id="contactTitle" data-i18n="contactTitle">Ready for orders</h2>
+          <p data-i18n="contactDesc">Update this phone number in admin settings.</p>
+        </div>
+        <a class="call-card" id="contactCallLink" href="tel:+393331234567">
+          <span data-i18n="tapToCall">Tap to call</span>
+          <strong id="displayPhone">+39 333 123 4567</strong>
+        </a>
+      </section>
+    </main>
+
+    <dialog class="product-modal" id="productModal" aria-labelledby="modalProductName">
+      <button class="icon-close" id="closeProductModal" type="button" aria-label="Close product preview">x</button>
+      <div class="modal-product">
+        <img id="modalProductImage" alt="" />
+        <div class="modal-product-copy">
+          <p class="eyebrow" id="modalProductCategory"></p>
+          <h2 id="modalProductName"></h2>
+          <p id="modalProductDescription"></p>
+          <strong id="modalProductPrice"></strong>
+          <a class="primary-button" id="modalCallLink" href="tel:+393331234567" data-i18n="callProduct">
+            Call About This Product
+          </a>
+        </div>
+      </div>
+    </dialog>
+
+    <dialog class="admin-modal" id="adminModal" aria-labelledby="adminTitle">
+      <button class="icon-close" id="closeAdminBtn" type="button" aria-label="Close admin panel">x</button>
+
+      <section class="login-panel" id="loginPanel">
+        <p class="eyebrow" data-i18n="private">Private</p>
+        <h2 id="adminTitle" data-i18n="adminLogin">Admin Login</h2>
+        <form id="loginForm" class="stacked-form">
+          <label>
+            <span data-i18n="passwordLabel">Password</span>
+            <input id="passwordInput" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="primary-button" type="submit" data-i18n="loginBtn">Login</button>
+          <p class="form-note" data-i18n="demoPassword">
+            Demo password: coffee123. Change it in app.js before publishing.
+          </p>
+          <p class="form-error" id="loginError" role="alert" hidden data-i18n="wrongPassword">Wrong password.</p>
+        </form>
+      </section>
+
+      <section class="admin-panel" id="adminPanel" hidden>
+        <div class="admin-header">
+          <div>
+            <p class="eyebrow">Admin</p>
+            <h2 data-i18n="manageProducts">Manage Products</h2>
+          </div>
+          <button class="ghost-button" id="logoutBtn" type="button" data-i18n="logout">Logout</button>
+        </div>
+
+        <form id="settingsForm" class="settings-form">
+          <label>
+            <span data-i18n="brandNameLabel">Brand name</span>
+            <input id="settingsBrandName" type="text" maxlength="40" required />
+          </label>
+          <label>
+            <span data-i18n="phoneLabel">Phone number</span>
+            <input id="settingsPhone" type="tel" required />
+          </label>
+          <button class="secondary-button" type="submit" data-i18n="saveSettings">Save Settings</button>
+        </form>
+
+        <form id="productForm" class="product-form">
+          <input id="editingProductId" type="hidden" />
+          <label>
+            <span data-i18n="productNameLabel">Product name</span>
+            <input id="productName" type="text" maxlength="80" required />
+          </label>
+          <label>
+            <span data-i18n="categoryLabel">Category</span>
+            <input id="productCategory" type="text" maxlength="40" required />
+          </label>
+          <label>
+            <span data-i18n="priceLabel">Price</span>
+            <input id="productPrice" type="text" maxlength="30" placeholder="EUR 22 / 100 capsules" />
+          </label>
+          <label>
+            <span data-i18n="descriptionLabel">Description</span>
+            <textarea id="productDescription" rows="4" maxlength="360" required></textarea>
+          </label>
+          <label>
+            <span data-i18n="photoLabel">Product photo</span>
+            <input id="productImage" type="file" accept="image/*" />
+          </label>
+          <div class="form-preview" id="imagePreviewWrap" hidden>
+            <img id="imagePreview" alt="Selected product preview" />
+          </div>
+          <div class="form-actions">
+            <button class="primary-button" id="saveProductBtn" type="submit" data-i18n="addProduct">Add Product</button>
+            <button class="ghost-button" id="cancelEditBtn" type="button" hidden data-i18n="cancelEdit">Cancel Edit</button>
+          </div>
+          <p class="form-note" data-i18n="photoNote">Photos are saved in this browser for a static Cloudflare site.</p>
+        </form>
+
+        <div class="admin-list" id="adminProductList"></div>
+      </section>
+    </dialog>
+
+    <div class="scroll-nav" id="scrollNav" aria-label="Scroll navigation">
+      <button class="scroll-btn scroll-up" id="scrollUpBtn" type="button" aria-label="Scroll to top" title="Scroll to top">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="18 15 12 9 6 15"></polyline>
+        </svg>
+      </button>
+      <button class="scroll-btn scroll-down" id="scrollDownBtn" type="button" aria-label="Scroll to bottom" title="Scroll to bottom">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="6 9 12 15 18 9"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
